@@ -1,0 +1,107 @@
+/* Shared editing workspace for quotes and invoices. */
+.proposals-root .document-editor {
+ width:min(1420px,calc(100vw - 48px));
+ max-width:none;
+ height:min(94dvh,1100px);
+ max-height:calc(100dvh - 32px);
+ margin:auto;
+ padding:0;
+ border:1px solid #cdd7c5;
+ border-radius:18px;
+ overflow:hidden;
+ background:#f2f5ee;
+ color:#293b2e;
+ font-size:1rem;
+ line-height:1.5;
+ box-shadow:0 28px 90px #14251b38;
+}
+.proposals-root .document-editor::backdrop { background:#15251c8c; backdrop-filter:blur(5px); }
+.document-editor-frame { display:flex; flex-direction:column; height:100%; min-height:0; }
+.document-editor-header { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:20px 28px; flex-shrink:0; background:#fff; border-bottom:1px solid #dce4d5; }
+.document-editor-identity,.document-editor-header-actions { display:flex; align-items:center; gap:14px; }
+.document-editor-icon { display:grid; place-items:center; flex-shrink:0; width:46px; height:46px; border-radius:12px; background:#ecf2e5; color:#405a36; }
+.document-editor-identity p { font-size:.875rem; color:#617158; margin:0 0 3px; }
+.document-editor-header h2 { margin:0; font-size:1.4rem; font-weight:600; line-height:1.25; }
+.document-editor-save-state { font-size:.875rem; color:#617158; }
+.document-editor-save-state.is-dirty { color:#81622e; }
+.document-editor-close { display:grid; place-items:center; width:44px; height:44px; border:1px solid #dce4d5; border-radius:8px; background:#fff; color:#40513b; }
+.document-editor-close:hover { background:#f0f4e9; }
+.document-editor-context { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; padding:20px 28px; border-bottom:1px solid #dce4d5; flex-shrink:0; background:#f9fbf6; }
+.document-editor-context>div:first-child { min-width:0; flex:1; }
+.document-editor-context>div>span { display:block; font-size:.875rem; color:#617158; }
+.document-editor-context>div>strong { display:block; font-size:1.125rem; font-weight:600; overflow-wrap:anywhere; margin:3px 0; }
+.document-editor-context p { font-size:.875rem; color:#617158; margin:6px 0 0; }
+.document-editor-amount { text-align:right; flex-shrink:0; }
+.document-editor-context .document-editor-amount strong { font-size:1.75rem; letter-spacing:-.035em; font-variant-numeric:tabular-nums; margin:0; }
+.document-editor-lock { display:flex; align-items:center; gap:10px; padding:12px 28px; background:#f1f2e8; font-size:.875rem; color:#626d51; flex-shrink:0; }
+.document-editor-lock svg { flex-shrink:0; }
+.document-editor-body { overflow-y:auto; flex:1; min-height:0; padding:24px 28px; overscroll-behavior:contain; }
+.document-editor fieldset { border:0; padding:0; margin:0; min-width:0; }
+.document-editor-section { background:#fff; border:1px solid #dce4d5; border-radius:12px; padding:24px; margin-bottom:20px; min-width:0; }
+.document-editor-section>header { margin-bottom:20px; }
+.document-editor-section>header h3 { font-size:1.125rem; font-weight:600; margin:0; }
+.document-editor-section>header p { font-size:.875rem; color:#617158; margin:5px 0 0; }
+.document-editor-meta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.document-editor-wide { grid-column:1 / -1; }
+.proposals-root .document-editor label { display:grid; gap:8px; font-size:.875rem; color:#42543b; }
+.proposals-root .document-editor input,.proposals-root .document-editor select,.proposals-root .document-editor textarea { font-size:1rem; line-height:1.5; width:100%; min-width:0; min-height:46px; padding:10px 12px; border:1px solid #cbd7c2; border-radius:7px; background:#fff; color:#293b2e; }
+.document-editor textarea { resize:vertical; }
+.proposals-root .document-editor input:disabled,.proposals-root .document-editor select:disabled,.proposals-root .document-editor textarea:disabled { background:#f3f5ef; color:#66705d; border-color:#e0e6d9; opacity:1; }
+.document-editor-table { max-width:100%; overflow-x:auto; border:1px solid #e0e6d9; border-radius:8px; }
+.document-editor-table table { width:100%; min-width:1000px; border-collapse:collapse; }
+.document-editor-table th { padding:14px 12px; text-align:left; font-size:.875rem; font-weight:600; background:#f4f7ef; color:#52634a; white-space:nowrap; }
+.document-editor-table td { padding:14px 10px; border-top:1px solid #e5eadf; vertical-align:top; }
+.document-editor-table td:first-child { width:32%; min-width:280px; }
+.document-editor-table td:not(:first-child) input { min-width:78px; }
+.document-editor-table td button { min-width:42px; min-height:44px; }
+.document-editor-line-total { white-space:nowrap; font-variant-numeric:tabular-nums; font-weight:600; padding-top:25px!important; }
+.document-editor-add { margin-top:16px; }
+.document-editor-discount { margin-top:24px; max-width:260px; }
+.document-editor .quote-section { margin-bottom:20px; }
+.document-editor .quote-section>header { padding:16px; background:#f1f5eb; gap:16px; }
+.document-editor .quote-section>header>div:first-child { min-width:0; }
+.document-editor .quote-section>header input { font-size:1.125rem; font-weight:600; background:transparent; border-color:transparent; }
+.document-editor .quote-section .document-editor-table { border-inline:0; border-radius:0; }
+.document-editor .quote-section-actions { flex-wrap:wrap; }
+.document-editor .quote-section-actions button { min-width:40px; min-height:44px; }
+.document-editor .quote-notes-editor { margin:0; padding:0; border:0; background:none; }
+.document-editor .quote-assignment { margin-bottom:20px; padding:16px 20px; border:1px solid #d9e3ce; border-radius:10px; background:#eef3e7; }
+.document-editor .quote-assignment p { font-size:.875rem; }
+.document-editor-totals dl { margin:0 0 0 auto; max-width:440px; padding:20px; border-radius:9px; background:#f3f6ee; }
+.document-editor-totals dl>div { display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:8px 0; }
+.document-editor-totals dd { margin:0; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.document-editor-totals .document-editor-grand-total { margin-top:8px; padding-top:16px; border-top:1px solid #cfdac5; font-size:1.4rem; font-weight:600; }
+.document-editor-help { margin-top:14px!important; font-size:.875rem; color:#617158; }
+.document-editor-error { padding:16px 20px; border:1px solid #e1beb3; border-radius:8px; background:#fff6f2; color:#8a4032; }
+.document-editor-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding:16px 28px; background:#fff; border-top:1px solid #dce4d5; flex-shrink:0; }
+.document-editor-footer-actions { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-left:auto; }
+.document-editor-footer .a-button { min-height:46px; font-size:1rem; }
+.document-editor-discard { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; width:100%; }
+.document-editor-discard>div { display:flex; gap:12px; flex-wrap:wrap; }
+.document-editor-discard p { font-size:1rem; color:#7b512d; }
+.proposals-root .document-editor :focus-visible { outline:2px solid #526b43; outline-offset:3px; }
+@media(max-width:760px){
+ .proposals-root .document-editor { width:100vw; height:100dvh; max-height:100dvh; border:0; border-radius:0; }
+ .document-editor-header,.document-editor-context { padding:16px; gap:12px; }
+ .document-editor-header h2 { font-size:1.125rem; }
+ .document-editor-icon { display:none; }
+ .document-editor-save-state { display:none; }
+ .document-editor-context p { margin-top:4px; }
+ .document-editor-context .document-editor-amount strong { font-size:1.4rem; }
+ .document-editor-lock { padding:12px 16px; }
+ .document-editor-body { padding:16px; }
+ .document-editor-section { padding:18px; }
+ .document-editor-meta { grid-template-columns:1fr; gap:16px; }
+ .document-editor-footer { padding:12px 16px max(12px,env(safe-area-inset-bottom)); gap:10px; }
+ .document-editor-footer-actions { flex:1; justify-content:flex-end; gap:8px; }
+ .document-editor-footer .a-button { padding:10px 12px; font-size:.875rem; }
+ .document-editor-totals dl { padding:16px; }
+ .document-editor .quote-section>header { align-items:stretch; }
+}
+
+.document-editor-summary-grid { display:grid; grid-template-columns:minmax(180px,.8fr) minmax(280px,1.2fr); align-items:start; gap:28px; }
+.document-editor-discount-control { padding:20px; border:1px solid #dce4d5; border-radius:9px; background:#fbfcf8; }
+.document-editor-discount-control label { max-width:240px; }
+.document-editor-discount-control p { margin:12px 0 0; font-size:.875rem; color:#617158; line-height:1.6; }
+.document-editor-summary-grid .document-editor-totals dl { max-width:none; margin:0; }
+@media(max-width:760px){.document-editor-summary-grid { grid-template-columns:1fr; gap:16px; }.document-editor-discount-control { padding:16px; }}

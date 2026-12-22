@@ -1,0 +1,49 @@
+{
+  "name": "construccions-germans-moya",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:proposals": "node --test scripts/proposals.test.mjs",
+    "test:construction": "node --test scripts/construction.test.mjs",
+    "test:wall-opening": "node --test scripts/wall-opening.test.mjs",
+    "test:proposals:http": "node scripts/proposals-http.test.mjs",
+    "test:database": "node scripts/database.test.mjs supabase/migrations/202611230001_initial.sql",
+    "test:workspace": "node scripts/client-workspace.test.mjs && node --test scripts/crm-actions.test.cjs scripts/crm-resources.test.mjs scripts/calendar.test.mjs scripts/invoice-draft.test.mjs scripts/engagement-files.test.cjs scripts/quote-route.test.cjs scripts/invoice-status.test.cjs",
+    "test:pdf": "node --test scripts/commercial-pdf.test.cjs scripts/invoice-route.test.cjs scripts/quote-route.test.cjs scripts/invoice-status.test.cjs",
+    "test:editors": "node --test scripts/document-editor.test.cjs",
+    "test:workforce": "node scripts/workforce.test.mjs && node --test scripts/workforce-export.test.cjs scripts/workforce-route.test.cjs scripts/workforce-ui.test.cjs"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "@tabler/icons-react": "^3.61.0",
+    "autoprefixer": "^10.4.20",
+    "cn": "^0.5.2",
+    "framer-motion": "latest",
+    "gsap": "^3.15.1",
+    "lucide-react": "^0.454.0",
+    "next": "15.5.29",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sharp": "^0.35.5",
+    "tailwindcss-animate": "^1.0.7",
+    "three": "^0.176.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.0",
+    "@types/node": "^22",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@types/three": "^0.185.4",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5"
+  }
+}

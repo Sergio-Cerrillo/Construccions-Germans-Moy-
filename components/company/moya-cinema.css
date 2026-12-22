@@ -1,0 +1,87 @@
+.moya-cinema{position:relative;height:550svh;background:#000;color:#fff;--cinema-progress:0;isolation:isolate}
+.moya-cinema-stage{position:sticky;top:0;height:100svh;min-height:480px;overflow:hidden;background:#000}
+.moya-cinema-poster,.moya-cinema-video,.moya-cinema-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* Remove the fallback entirely once video is decoded: its masked edges must reveal black. */
+.moya-cinema[data-motion=scroll] .moya-cinema-stage[data-video-ready=true] .moya-cinema-poster{visibility:hidden}
+.moya-cinema-shade{background:linear-gradient(0deg,#080706d9,transparent 65%);pointer-events:none}
+.moya-cinema-copy{position:absolute;inset:0;z-index:3;pointer-events:none}
+.moya-cinema-scene{--reveal:1;--drift:0px;position:absolute;left:6vw;bottom:20%;width:min(38vw,560px);padding:24px 0;opacity:0;visibility:hidden;isolation:isolate;will-change:transform,opacity}
+.moya-cinema-scene::before{content:'';position:absolute;inset:-65px -80px;z-index:-1;background:radial-gradient(ellipse at 38% 55%,#080705d4,transparent 70%);pointer-events:none}
+.moya-cinema-scene.scene-0{opacity:1;visibility:visible}.moya-cinema-scene.scene-1{left:auto;right:5vw;width:min(34vw,490px)}
+.moya-cinema-rule{width:64px;height:1px;margin-bottom:27px;background:linear-gradient(90deg,#e2c795,#e2c79530);transform:scaleX(var(--reveal));transform-origin:left}
+.moya-cinema-eyebrow{font-size:.875rem;letter-spacing:.2em;text-transform:uppercase;color:#e6d2b0;margin:0 0 23px}
+.moya-cinema-scene h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.5rem,4.3vw,4.8rem);font-weight:400;line-height:1.04;letter-spacing:-.045em;margin:0;text-wrap:balance;color:#fff9ef;text-shadow:0 2px 24px #0006;transform:translateY(var(--drift))}
+.moya-cinema-scene h2 span,.moya-cinema-scene h2 em{display:block}
+.moya-cinema-scene h2 em{font-weight:400;font-style:italic;color:#e6d2b0;margin-top:.09em;transform:translateY(calc((1 - var(--reveal))*12px))}
+.moya-cinema-description{font-size:1rem;line-height:1.8;color:#fff7ed;margin:28px 0 0;max-width:365px;text-wrap:pretty;text-shadow:0 1px 12px #000;transform:translateY(calc((1 - var(--reveal))*20px))}
+.moya-cinema-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:40px;min-height:48px;padding:10px 0;border-bottom:1px solid #e6d2b09c;color:#fff7ed;text-decoration:none;margin-top:24px;pointer-events:auto;font-size:1rem;letter-spacing:.04em}
+.moya-cinema-cta span{color:#e6d2b0;transition:transform .2s}.moya-cinema-cta:hover span{transform:translate(3px,-3px)}
+.moya-cinema-cta:focus-visible{outline:2px solid #e6d2b0;outline-offset:7px}
+.moya-cinema-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff5e5;z-index:3;white-space:nowrap;text-shadow:0 2px 12px #000;opacity:clamp(0,calc(1 - var(--cinema-progress)*8),1)}
+.moya-cinema-scroll p{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.0625rem;font-style:italic;letter-spacing:.065em}
+.moya-cinema-scroll-arrow{animation:moya-scroll-pulse 2.4s ease-in-out infinite}
+@keyframes moya-scroll-pulse{0%,100%{opacity:.45;transform:translateY(-3px)}50%{opacity:1;transform:translateY(3px)}}
+.moya-cinema-progress{position:absolute;bottom:0;left:0;width:100%;height:1px;background:#e8d3a4;transform:scaleX(var(--cinema-progress));transform-origin:left}
+.moya-cinema + #contenido-existente{position:relative;outline:none}
+.moya-cinema[data-motion=static],.moya-cinema[data-motion=pending]{height:auto;min-height:100svh}
+.moya-cinema[data-motion=static] .moya-cinema-stage,.moya-cinema[data-motion=pending] .moya-cinema-stage{position:relative;height:auto;min-height:100svh}
+.moya-cinema[data-motion=static] .moya-cinema-video,.moya-cinema[data-motion=pending] .moya-cinema-video{display:none}
+.moya-cinema[data-motion=static] .moya-cinema-copy,.moya-cinema[data-motion=pending] .moya-cinema-copy{position:relative;display:grid;gap:40px;padding:170px 6vw 70px}
+.moya-cinema[data-motion=static] .moya-cinema-scene,.moya-cinema[data-motion=pending] .moya-cinema-scene{position:relative;inset:auto;width:min(100%,600px);opacity:1!important;visibility:visible!important;transform:none!important;box-sizing:border-box;will-change:auto}
+.moya-cinema[data-motion=static] .moya-cinema-scroll,.moya-cinema[data-motion=pending] .moya-cinema-scroll{display:none}
+@media(max-width:760px){.moya-cinema{height:520svh}.moya-cinema-video,.moya-cinema-poster{object-position:54% center}.moya-cinema-shade{background:linear-gradient(0deg,#080706f2, #08070680 35%,transparent 70%)}.moya-cinema-scene,.moya-cinema-scene.scene-1{left:7vw;right:7vw;bottom:17%;width:auto;padding:16px 0;max-height:calc(100svh - 210px);overflow:auto}.moya-cinema-scene::before{display:none}.moya-cinema-scene h2{font-size:clamp(2rem,9vw,3rem)}.moya-cinema-rule{width:44px;margin-bottom:20px}.moya-cinema-eyebrow{font-size:.875rem;margin-bottom:18px;letter-spacing:.13em}.moya-cinema-description{margin-top:20px;line-height:1.65;max-width:340px}.moya-cinema-scroll{bottom:24px;gap:8px}.moya-cinema-scroll p{font-size:1rem}.moya-cinema-cta{margin-top:16px}.moya-cinema[data-motion=static] .moya-cinema-copy,.moya-cinema[data-motion=pending] .moya-cinema-copy{padding:150px 7vw 50px}}
+@media(max-height:600px) and (min-width:761px){.moya-cinema-scene{bottom:15%;padding:12px 0;width:40vw}.moya-cinema-scene h2{font-size:2.5rem}.moya-cinema-description{margin-top:12px;line-height:1.5}.moya-cinema-rule{margin-bottom:15px}.moya-cinema-eyebrow{margin-bottom:15px}.moya-cinema-scroll{bottom:16px;gap:4px}}
+@media(prefers-reduced-motion:reduce){.moya-cinema-video{display:none}.moya-cinema{scroll-behavior:auto}.moya-cinema-scroll-arrow{animation:none}.moya-cinema-cta span{transition:none}}
+@media(min-aspect-ratio:16/9){
+ .moya-cinema[data-motion=scroll] .moya-cinema-stage{min-height:0}
+ /* Keep the eased edge blend narrow and capped on large screens. */
+ .moya-cinema-video,.moya-cinema-poster{
+  inset:0 auto 0 50%;width:min(100%,177.777778svh);transform:translateX(-50%);object-fit:contain;
+  --edge-fade:min(3%,64px);
+  mask-image:linear-gradient(to right,
+   #0000 0%,
+   #00000028 calc(var(--edge-fade)*.15),
+   #00000080 calc(var(--edge-fade)*.35),
+   #000000d7 calc(var(--edge-fade)*.6),
+   #000000f7 calc(var(--edge-fade)*.8),
+   #000 var(--edge-fade),
+   #000 calc(100% - var(--edge-fade)),
+   #000000f7 calc(100% - var(--edge-fade)*.8),
+   #000000d7 calc(100% - var(--edge-fade)*.6),
+   #00000080 calc(100% - var(--edge-fade)*.35),
+   #00000028 calc(100% - var(--edge-fade)*.15),
+   #0000 100%);
+ }
+ .moya-cinema-copy{max-width:177.777778svh;margin-inline:auto}
+}
+
+/* A quiet material interlude between the two cinematic sequences. */
+.moya-cinema-interlude{position:relative;isolation:isolate;overflow:hidden;min-height:68svh;padding:110px 7vw;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 120%,#38403b66,transparent 65%),radial-gradient(ellipse at 15% 10%,#b99f7020,transparent 55%),#111815;color:#f2eee5}
+.moya-cinema-interlude::after{content:'';position:absolute;inset:0;z-index:-1;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23ffffff' filter='url(%23n)' opacity='.5' d='M0 0h180v180H0z'/%3E%3C/svg%3E");pointer-events:none}
+.moya-interlude-orbit{position:absolute;top:50%;left:50%;width:min(68vw,760px);aspect-ratio:1;border:1px solid #dbc59d12;border-radius:50%;transform:translate(-50%,-50%);z-index:-1}
+.moya-interlude-eyebrow{font-size:.875rem;letter-spacing:.22em;text-transform:uppercase;color:#d6c6a5;margin:0 0 32px}
+.moya-cinema-interlude h2{font:400 clamp(2rem,4vw,4.3rem)/1.2 Georgia,'Times New Roman',serif;letter-spacing:-.035em;margin:0;text-wrap:balance}
+.moya-cinema-interlude h2 em{font-weight:400;color:#c5b591}
+.moya-interlude-line{width:1px;height:52px;background:linear-gradient(#c5b59190,transparent);margin:34px 0 24px}
+.moya-interlude-signature{font-size:.875rem;letter-spacing:.12em;color:#bfc8be;margin:0}
+.moya-cinema-construction{height:380svh}
+@media(max-width:760px){.moya-cinema-interlude{min-height:60svh;padding:90px 7vw}.moya-interlude-eyebrow{font-size:.875rem;letter-spacing:.12em}.moya-interlude-signature{letter-spacing:.06em}.moya-interlude-orbit{width:95vw}.moya-cinema-construction{height:340svh}}
+
+/* Image-led chapters: one quiet caption, no local panels or moving shadows. */
+.moya-cinema{height:340svh;background:#17231c}
+.moya-cinema-construction{height:290svh}
+.moya-cinema-scene,.moya-cinema-scene.scene-1{left:7vw;right:auto;bottom:15%;width:min(600px,65vw);padding:0}
+.moya-cinema-scene::before,.moya-cinema-rule{display:none}
+.moya-cinema-shade{background:linear-gradient(0deg,#102018b8,transparent 65%),linear-gradient(90deg,#10201866,transparent 70%)}
+.moya-cinema-scene h1,.moya-cinema-scene h2{font:400 clamp(42px,5.4vw,82px)/1.06 Georgia,serif;letter-spacing:-.045em;color:#fff9ef;margin:0;text-shadow:none;transform:none}
+.moya-cinema-scene h1 span,.moya-cinema-scene h1 em{display:block}
+.moya-cinema-scene h1 em,.moya-cinema-scene h2 em{color:#e1d8c4;font-weight:400;margin-top:.04em;transform:none}
+.moya-cinema-eyebrow{font-size:11px;letter-spacing:.17em;color:#f0eadb;margin-bottom:25px}
+.moya-cinema-description{font-size:14px;letter-spacing:.04em;margin-top:25px;text-shadow:none;transform:none;color:#f0eadb}
+.moya-cinema-construction .moya-cinema-scene h2{font-size:clamp(34px,4vw,58px)}
+.moya-cinema-scroll p{font:11px/1.4 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:760px){.moya-cinema{height:280svh}.moya-cinema-construction{height:250svh}.moya-cinema-scene,.moya-cinema-scene.scene-1{left:7vw;right:7vw;bottom:15%;width:auto;max-height:none;overflow:visible}.moya-cinema-scene h1,.moya-cinema-scene h2{font-size:clamp(36px,10vw,54px)}.moya-cinema-construction .moya-cinema-scene h2{font-size:clamp(30px,8vw,44px)}.moya-cinema-eyebrow{font-size:10px;line-height:1.7;max-width:270px}.moya-cinema-shade{background:linear-gradient(0deg,#102018dd, #10201855 45%,transparent 80%)}.moya-cinema-video,.moya-cinema-poster{object-position:54% center}}
+.moya-cinema[data-motion=static],.moya-cinema[data-motion=pending]{height:auto}
+
+@media(max-width:760px){.moya-cinema-video{object-position:center}}
+

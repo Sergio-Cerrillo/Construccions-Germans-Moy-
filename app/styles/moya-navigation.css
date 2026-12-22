@@ -1,0 +1,302 @@
+/* Fixed in both states so the glass transition never shifts page content. */
+.moya-site.moya-refined > .moya-topbar {
+  position: fixed;
+  z-index: 60;
+  top: 20px;
+  left: 50%;
+  right: auto;
+  width: calc(100% - 80px);
+  max-width: 1440px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 0 0 16px;
+  color: #faf6ed;
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom-color: transparent;
+  border-radius: 0;
+  transition: top .4s ease, width .4s ease, max-width .4s ease, padding .4s ease,
+    border-radius .4s ease, border-color .4s ease, box-shadow .4s ease, background-color .4s ease;
+}
+.moya-site.moya-refined > .moya-topbar::before {
+  inset: -22px -42px -35px;
+  background: linear-gradient(#10231bd9, #10231b00);
+  transition: opacity .3s ease;
+}
+.moya-header-logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 146px;
+  padding: 9px 16px;
+  border: 1px solid #ffffff70;
+  border-radius: 12px;
+  background: #f6f3e9;
+  box-shadow: 0 4px 20px #0b191519;
+  transition: width .4s ease, padding .4s ease, border-radius .4s ease;
+}
+.moya-header-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.moya-site.moya-refined > .moya-topbar nav {
+  gap: 28px;
+  justify-content: center;
+}
+.moya-site.moya-refined > .moya-topbar nav > a {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.moya-site.moya-refined > .moya-topbar nav > a[aria-current="page"] {
+  color: #e1d4b2;
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+.moya-site.moya-refined > .moya-topbar nav > a:hover { color: #e1d4b2; }
+.moya-site > .moya-topbar .moya-private-access {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-left: 1px solid #ffffff26;
+}
+.moya-site > .moya-topbar .moya-nav-cta {
+  min-height: 46px;
+  padding: 12px 20px;
+  gap: 26px;
+  border: 1px solid #e4d9be80;
+  border-radius: 999px;
+  background: #f5efdf;
+  color: #253a30;
+}
+.moya-site.moya-refined > .moya-topbar nav > .moya-nav-cta:hover {
+  color: #253a30;
+  background: #fffaf0;
+}
+.moya-site.moya-refined > .moya-topbar[data-floating="true"] {
+  top: 14px;
+  width: calc(100% - 48px);
+  max-width: 1060px;
+  padding: 9px 14px;
+  border-radius: 24px;
+  border: 1px solid #ffffff36;
+  border-top-color: #ffffff75;
+  background: linear-gradient(120deg, #ffffff12, #ffffff00 48%, #ffffff08), rgb(0 0 0 / 35%);
+  -webkit-backdrop-filter: blur(24px) saturate(110%);
+  backdrop-filter: blur(24px) saturate(110%);
+  box-shadow: 0 12px 36px #00000014, inset 0 1px 0 #ffffff80, inset 0 -1px 0 #ffffff24;
+}
+.moya-site > .moya-topbar[data-floating="true"]::before { opacity: 0; }
+.moya-topbar[data-floating="true"] .moya-header-logo {
+  width: 110px;
+  padding: 5px 12px;
+  border-radius: 15px;
+}
+.moya-site > .moya-topbar a:focus-visible,
+.moya-site > .moya-topbar button:focus-visible {
+  outline: 2px solid #e4d4a5;
+  outline-offset: 5px;
+}
+@media (max-width: 760px) {
+  .moya-site.moya-refined > .moya-topbar {
+    top: 14px;
+    width: calc(100% - 32px);
+    gap: 16px;
+    padding: 0 0 12px;
+  }
+  .moya-header-logo { width: 116px; padding: 7px 12px; }
+  .moya-site > .moya-topbar .moya-mobile-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid #ffffff45;
+    border-radius: 999px;
+    background: #ffffff0c;
+    color: #faf6ed;
+  }
+  .moya-mobile-menu > span { font-size: 12px; letter-spacing: .04em; }
+  .moya-site.moya-refined > .moya-topbar[data-floating="true"] {
+    top: 10px;
+    width: calc(100% - 24px);
+    padding: 7px 10px;
+    border-radius: 20px;
+  }
+  .moya-topbar[data-floating="true"] .moya-header-logo { width: 94px; padding: 4px 9px; border-radius: 12px; }
+  .moya-site.moya-refined > .moya-topbar nav {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid #ffffff35;
+    border-top-color: #ffffff70;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #ffffff12, transparent), #19352df2;
+    color: #faf6ed;
+    box-shadow: 0 18px 50px #07120c38;
+    -webkit-backdrop-filter: blur(24px) saturate(110%);
+    backdrop-filter: blur(24px) saturate(110%);
+  }
+  .moya-site.moya-refined > .moya-topbar nav > a { padding: 13px 16px; }
+  .moya-site > .moya-topbar .moya-private-access { width: 100%; justify-content: flex-start; border-left: 0; }
+  .moya-site > .moya-topbar .moya-nav-cta { justify-content: space-between; margin-top: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .moya-site.moya-refined > .moya-topbar,
+  .moya-site.moya-refined > .moya-topbar::before,
+  .moya-header-logo { transition: none; }
+}
+
+/* Balanced wings keep the company mark at the actual centre of the bar. */
+.moya-site.moya-refined > .moya-topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 24px;
+  padding-bottom: 14px;
+}
+.moya-site.moya-refined > .moya-topbar > nav {
+  grid-column: 1;
+  grid-row: 1;
+  justify-content: flex-start;
+  gap: clamp(16px, 2.2vw, 32px);
+}
+.moya-site > .moya-topbar > .moya-header-logo {
+  grid-column: 2;
+  grid-row: 1;
+  width: 132px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.moya-header-logo img {
+  /* A restrained ivory signature, with the original artwork intact. */
+  filter: brightness(0) invert(1);
+  opacity: .94;
+}
+.moya-site > .moya-topbar[data-floating="true"] > .moya-header-logo {
+  width: 100px;
+  padding: 0;
+  border-radius: 0;
+}
+.moya-header-actions {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+.moya-site > .moya-topbar .moya-private-access {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #faf6ed;
+  transition: background-color .2s ease;
+}
+.moya-site > .moya-topbar .moya-private-access:hover { background: #ffffff12; }
+.moya-site > .moya-topbar .moya-nav-cta {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color .2s ease;
+}
+.moya-site > .moya-topbar .moya-nav-cta:hover { background: #fffaf0; }
+@media (max-width: 760px) {
+  .moya-site.moya-refined > .moya-topbar { gap: 8px; }
+  .moya-site > .moya-topbar > .moya-header-logo { width: 106px; }
+  .moya-site > .moya-topbar[data-floating="true"] > .moya-header-logo { width: 88px; }
+  .moya-site > .moya-topbar > .moya-mobile-menu {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    gap: 8px;
+  }
+  .moya-site.moya-refined > .moya-topbar > nav { grid-column: 1 / -1; }
+  .moya-header-actions { gap: 2px; }
+  .moya-site > .moya-topbar .moya-private-access { width: 36px; min-height: 44px; justify-content: center; }
+  .moya-site > .moya-topbar .moya-nav-cta {
+    min-height: 40px;
+    padding: 9px 12px;
+    margin: 0;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .moya-header-actions .moya-nav-cta svg { display: none; }
+}
+@media (max-width: 380px) {
+  .moya-mobile-menu > span { display: none; }
+  .moya-site > .moya-topbar > .moya-header-logo { width: 88px; }
+  .moya-site > .moya-topbar .moya-nav-cta { padding-inline: 9px; }
+}
+
+/* Navbar-specific transparent emblem, displayed without cropping. */
+.moya-site > .moya-topbar > .moya-header-logo {
+  width: 76px;
+  height: 76px;
+  overflow: hidden;
+  position: relative;
+  display: block;
+}
+.moya-site > .moya-topbar > .moya-header-logo img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+}
+.moya-site > .moya-topbar[data-floating="true"] > .moya-header-logo {
+  width: 56px;
+  height: 56px;
+}
+@media (max-width: 760px) {
+  .moya-site > .moya-topbar > .moya-header-logo { width: 60px; height: 60px; }
+  .moya-site > .moya-topbar[data-floating="true"] > .moya-header-logo { width: 48px; height: 48px; }
+}
+
+/* Maintain contrast over light sections while retaining the glass surface. */
+.moya-site.moya-refined > .moya-topbar[data-floating="true"] {
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+}
+.moya-site > .moya-topbar[data-floating="true"] .moya-nav-cta {
+  text-shadow: none;
+}
+
+/* The initial overlay spans the viewport; spacing stays inside its surface. */
+.moya-site.moya-refined > .moya-topbar[data-floating="false"] {
+  top: 0;
+  width: 100%;
+  max-width: 100vw;
+  padding: 20px 40px 14px;
+}
+.moya-site.moya-refined > .moya-topbar[data-floating="false"]::before {
+  inset: 0 0 -35px;
+}
+@media (max-width: 760px) {
+  .moya-site.moya-refined > .moya-topbar[data-floating="false"] {
+    padding: 14px 16px 12px;
+  }
+  .moya-site.moya-refined > .moya-topbar[data-floating="false"] > nav {
+    left: 16px;
+    right: 16px;
+  }
+}

@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+
+    --radius: 0.5rem;
+
+    --chart-1: 240 5% 10%;
+    --chart-2: 240 5% 30%;
+    --chart-3: 240 5% 50%;
+    --chart-4: 240 5% 70%;
+    --chart-5: 240 5% 90%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* Estilos personalizados */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+}
+
+.dark body {
+  background-color: #06080f;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.site-bg {
+  position: relative;
+  isolation: isolate;
+  background: #ffffff;
+}
+
+.dark .site-bg {
+  background: #000000;
+  animation: none;
+}
+
+@keyframes siteFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark .site-bg {
+    animation: none;
+  }
+}
+
+@layer components {
+  .glass-surface {
+    @apply border border-white/45 bg-white/60 backdrop-blur-2xl;
+    box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+
+  .dark .glass-surface {
+    @apply border-white/15 bg-white/5;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-button {
+    @apply border border-white/50 bg-white/60 backdrop-blur-xl transition-all duration-300;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+  }
+
+  .glass-button:hover {
+    @apply -translate-y-0.5 bg-white/85;
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.16);
+  }
+
+  .dark .glass-button {
+    @apply border-white/15 bg-white/10;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  .dark .glass-button:hover {
+    @apply bg-white/15;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.44);
+  }
+
+  .glass-card {
+    @apply glass-surface rounded-2xl;
+  }
+}
+/* Gestión laboral: reutiliza los colores, tarjetas y controles del área privada. */
+.labor-workspace{display:grid;gap:1.3rem}.labor-tabs{display:flex;gap:.4rem;overflow-x:auto;border-bottom:1px solid #dce5df;padding-bottom:.6rem}.labor-tabs button{padding:.65rem .9rem;white-space:nowrap;border-radius:.6rem;color:inherit}.labor-tabs button.active{background:#244e3c;color:white}.labor-tabs.secondary button.active{background:#e2ede5;color:#244e3c}.labor-filter{flex-wrap:wrap}.labor-form{display:grid;gap:1rem;max-width:800px}.labor-form label,.labor-form>div>label{display:grid;gap:.4rem;margin-bottom:.6rem}.labor-form input,.labor-form select,.labor-form textarea,.labor-filter input,.labor-filter select{padding:.7rem;border:1px solid #c8d5cd;border-radius:.5rem;background:white;min-width:0;font:inherit}.labor-form textarea{min-height:90px}.labor-form .labor-check{display:flex;align-items:center;gap:.6rem}.labor-week{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.7rem 0}.labor-week>strong{min-width:90px}.labor-week>span{display:flex;gap:.4rem;align-items:center}.labor-week input{width:95px}.labor-form fieldset{border:1px solid #dce5df;border-radius:.7rem;padding:1rem}.labor-clock{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;margin-bottom:1.5rem}.labor-clock>div:first-child{display:grid;gap:.6rem}.labor-clock strong{font-size:2.5rem;font-variant-numeric:tabular-nums;color:#244e3c}.labor-clock .a-button{min-height:55px}.labor-cell{padding:.6rem;border:1px solid #dce5df;border-radius:.5rem;min-width:120px;text-align:left}.labor-cell.leave{background:#e3efe5}.labor-cell small,.labor-block{display:block;margin-top:.3rem}.labor-summary{display:flex;gap:1.2rem;flex-wrap:wrap}.labor-summary span{display:flex;gap:.5rem}.labor-nav-group>button{width:100%}.labor-subnav{padding-left:.8rem;display:grid;gap:.25rem;animation:labor-reveal .15s ease-out}.labor-subnav button{font-size:.9rem!important}.labor-pagination{justify-content:flex-end}.labor-workspace pre{max-width:500px;max-height:300px;overflow:auto;font-size:.85rem;white-space:pre-wrap}.labor-workspace .a-stat{padding:1.2rem;background:white;border:1px solid #dce5df;border-radius:12px;display:grid;gap:.6rem}.labor-workspace .a-stat strong{font-size:1.5rem;color:#244e3c}.labor-notifications{padding:1rem;border:1px solid #dce5df;border-radius:10px}.labor-subnav button[aria-current=page]{background:#e3efe5;color:#244e3c}.sidebar-collapsed .labor-subnav{position:relative;background:white;width:210px;z-index:40;border:1px solid #dce5df;border-radius:8px}.sidebar-collapsed .labor-subnav button span{display:block!important}.event-labor{background:#e3efe5!important;border-left:3px solid #39704f!important}@keyframes labor-reveal{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}@media(max-width:700px){.labor-clock{display:grid}.labor-clock .a-action-row{display:grid}.labor-clock .a-button{width:100%}.labor-filter label{flex:1;min-width:130px}.labor-summary{display:grid;grid-template-columns:1fr 1fr}.labor-workspace .a-stats{grid-template-columns:1fr 1fr}.labor-week>span{flex-wrap:wrap}.labor-tabs{max-width:calc(100vw - 2rem)}}@media(prefers-reduced-motion:reduce){.labor-subnav{animation:none}}
+.a-sidebar nav .labor-nav-group button{display:flex;align-items:center;gap:12px;width:100%;border:0;padding:11px 13px;border-radius:8px;background:none;color:#68725d;font-size:1rem;min-height:48px;text-align:left;margin:2px 0}.a-sidebar nav .labor-nav-group button.active{background:#e8eeda;color:#405632;font-weight:600}.a-sidebar nav .labor-nav-group button:hover{background:#f0f2e9}.a-sidebar nav .labor-nav-group button small{margin-left:auto;border-radius:4px;padding:1px 6px;background:#dce5c8}.sidebar-collapsed .labor-nav-group>button{justify-content:center}.sidebar-collapsed .labor-nav-group>button>span,.sidebar-collapsed .labor-nav-group>button>small,.sidebar-collapsed .labor-subnav{display:none!important}

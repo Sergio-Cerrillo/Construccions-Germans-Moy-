@@ -1,0 +1,135 @@
+/* Shared controls, including dialogs rendered in the browser's top layer. */
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) input:where(:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden])),
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) :is(select, textarea) {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 48px;
+  border: 1px solid #cfd9c7;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #293b2e;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  box-shadow: 0 1px 2px #293b2e05;
+  transition: border-color .15s, box-shadow .15s;
+}
+/* Match the legacy input selector without raising select specificity. */
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]) {
+  border-radius: 10px;
+  border-color: #cfd9c7;
+}
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) select:not([multiple]):not([size]) {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23596e4c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 20px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) :is(input, select, textarea):focus-visible {
+  outline: 2px solid #738b5e;
+  outline-offset: 2px;
+  border-color: #738b5e;
+  box-shadow: 0 0 0 4px #738b5e12;
+}
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) :is(input, select, textarea):disabled {
+  background-color: #f3f5ef;
+  color: #6e7867;
+  cursor: not-allowed;
+  opacity: 1;
+  box-shadow: none;
+}
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) :is(input[type=checkbox], input[type=radio]) {
+  appearance: auto;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  flex: 0 0 18px;
+  accent-color: #526b43;
+  cursor: pointer;
+}
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) textarea { resize: vertical; min-height: 112px; }
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) input[type=file] { padding: 7px; overflow: hidden; }
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) input::file-selector-button { border: 0; border-radius: 6px; background: #edf2e7; color: #405737; padding: 6px 10px; margin-right: 12px; font: inherit; cursor: pointer; }
+.proposals-root :is(.moya-admin, .a-dialog, .labor-dialog, .document-editor) label { min-width: 0; }
+.proposals-root .a-dialog .p-form-grid { gap: 20px; }
+.proposals-root .a-dialog .p-form-grid > label { min-width: 0; }
+.proposals-root .a-filters input { width: 100% !important; }
+.proposals-root .a-filters > label { flex: 1 1 190px; min-width: 0; }
+.proposals-root .staff-filters select { min-width: 0; width: 100%; }
+.proposals-root .staff-filters > label { flex: 1 1 190px; min-width: 0; }
+.proposals-root .staff-search { flex-direction: row; gap: 10px; padding: 0 14px; min-height: 48px; border-radius: 10px; }
+.proposals-root .staff-search > svg { flex: 0 0 18px; pointer-events: none; }
+.proposals-root .staff-search input { flex: 1; width: 100%; padding: 10px 0; box-shadow: none; border-radius: 0; background: transparent; }
+.proposals-root .staff-search input:focus-visible { outline: none; box-shadow: none; }
+.proposals-root .staff-select { max-width: 100%; }
+.proposals-root .staff-select select { width: 100%; }
+.proposals-root .a-search { flex-direction: row; }
+.proposals-root .a-search > svg { flex-shrink: 0; }
+.proposals-root .client-filter-search input[type=search] { padding-left: 46px; }
+.proposals-root .labor-week input[type=time] { width: 128px; }
+.proposals-root .labor-check { flex-direction: row; align-items: center; }
+.proposals-root .calendar-date { flex-shrink: 0; white-space: nowrap; }
+
+.workforce-overview { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.workforce-indicator { border: 1px solid #e0e7da; border-radius: 14px; padding: 20px; background: linear-gradient(145deg, #fff, #f8faf5); min-width: 0; }
+.workforce-indicator dt { display: flex; align-items: center; gap: 10px; color: #52634a; font-size: .875rem; font-weight: 600; flex-wrap: wrap; }
+.workforce-indicator-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: #eaf1e3; color: #536e42; }
+.workforce-indicator.vacation .workforce-indicator-icon { background: #eaf0f7; color: #526c8b; }
+.workforce-indicator.absent .workforce-indicator-icon { background: #f5eddf; color: #8c7047; }
+.workforce-indicator.working { border-color: #cadcc4; background: linear-gradient(145deg, #f8fbf5, #eff5e9); }
+.workforce-indicator dd { margin: 18px 0 0; display: grid; gap: 6px; }
+.workforce-indicator dd strong { font-size: 2.5rem; line-height: 1; letter-spacing: -.05em; font-weight: 600; color: #30482b; font-variant-numeric: tabular-nums; }
+.workforce-indicator dd > span { color: #718067; font-size: .8125rem; }
+.workforce-requests { width: 100%; display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 18px 20px; border: 1px solid #e1e7da; border-radius: 12px; background: #fafbf7; text-align: left; color: #526548; transition: background .15s, border-color .15s; }
+.workforce-requests:hover { background: #eef3e7; border-color: #b6c8a6; }
+.workforce-request-icon { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border-radius: 10px; background: #edf1e6; }
+.workforce-request-copy { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.workforce-request-copy strong { font-size: .9375rem; font-weight: 600; }
+.workforce-request-copy small { font-size: .8125rem; color: #748169; }
+.workforce-request-count { display: grid; place-items: center; min-width: 34px; height: 34px; padding-inline: 8px; background: #e8eddf; border-radius: 9px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.workforce-requests.has-pending .workforce-request-count { background: #526b43; color: #fff; }
+@media (max-width: 1100px) { .workforce-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .workforce-overview { gap: 10px; } .workforce-indicator { padding: 15px; } .workforce-indicator dt { display: grid; gap: 10px; } .workforce-indicator dd strong { font-size: 2rem; } .workforce-requests { padding: 14px; gap: 10px; } .workforce-request-icon { display: none; } }
+@media (prefers-reduced-motion: reduce) { .proposals-root :is(input, select, textarea), .workforce-requests { transition: none; } }
+
+.expense-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.expense-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 0.75rem 1.5rem;
+  overflow-wrap: anywhere;
+}
+.expense-row h3 {
+  margin: 0;
+}
+.expense-row p {
+  white-space: pre-wrap;
+}
+.expense-row small {
+  display: block;
+}
+.a-dialog.expense-preview {
+  width: min(94vw, 64rem);
+  max-width: 94vw;
+}
+.expense-preview iframe {
+  display: block;
+  width: 100%;
+  height: min(66vh, 48rem);
+  border: 0;
+  background: white;
+  margin-block: 0.75rem;
+}

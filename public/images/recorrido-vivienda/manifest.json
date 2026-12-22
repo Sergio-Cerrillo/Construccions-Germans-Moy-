@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "poster": "/images/recorrido-vivienda/villa-atardecer.webp",
+  "mobilePoster": "/images/recorrido-vivienda/villa-atardecer-mobile.webp",
+  "frameCount": 0,
+  "fps": 24,
+  "desktop": {"width": 1280, "height": 720, "directory": "/images/recorrido-vivienda/desktop"},
+  "mobile": {"width": 768, "height": 432, "directory": "/images/recorrido-vivienda/mobile"}
+}
