@@ -26,8 +26,9 @@ export function MoyaCinema({ variant = 'villa' }: { variant?: 'villa' | 'constru
   const construction = variant === 'construction'
   const scenes = construction ? constructionScenes : villaScenes
   const source = construction ? '/videos/construccion-scroll.mp4' : '/videos/recorrido-villa.mp4?v=1080'
-  const mobileSource = construction ? '/videos/construccion-movil.mp4' : '/videos/recorrido-movil.mp4'
-  const poster = construction ? '/videos/construccion-poster.webp' : '/videos/recorrido-villa-poster.webp?v=1080' 
+  const mobileSource = construction ? '/videos/construccion-movil.mp4?v=2' : '/videos/recorrido-movil.mp4?v=2'
+  const poster = construction ? '/videos/construccion-poster.webp' : '/videos/recorrido-villa-inicio.jpg'
+  const mobilePoster = construction ? '/videos/construccion-movil-inicio.jpg' : '/videos/recorrido-movil-inicio.jpg'
   const section = useRef<HTMLElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const cards = useRef<(HTMLElement | null)[]>([])
@@ -38,20 +39,29 @@ export function MoyaCinema({ variant = 'villa' }: { variant?: 'villa' | 'constru
     const media = video.current!
     let observer: IntersectionObserver | undefined
     let frame = 0, target = 0, disposed = false, failed = false
+    let lastRender: number | undefined
     const seek = () => {
       if (!disposed && !media.seeking && media.readyState >= 1 && Number.isFinite(media.duration)) {
         const time = target * Math.max(0, media.duration - 1 / 24)
         if (Math.abs(media.currentTime - time) > 1 / 48) media.currentTime = time
       }
     }
-    const render = () => {
+    const render = (now: number) => {
       frame = 0
       if (failed || preference.matches || !section.current) return
       const box = section.current.getBoundingClientRect()
       // The last frames play while the next section enters the viewport.
       const stageHeight = media.parentElement?.offsetHeight || innerHeight
       const travel = section.current.offsetHeight - stageHeight * .58
-      target = Math.max(0, Math.min(1, -box.top / Math.max(1, travel)))
+      const progress = Math.max(0, Math.min(1, -box.top / Math.max(1, travel)))
+      // Smooth touch scroll bursts, keeping video and captions on the same timeline.
+      const delta = progress - target
+      const elapsed = lastRender === undefined ? 0 : now - lastRender
+      lastRender = now
+      if (mobile.matches && elapsed > 0 && Math.abs(delta) > .001 && Math.abs(delta) < .45) {
+        target += delta * (1 - Math.exp(-Math.min(elapsed, 32) / 55))
+        frame = requestAnimationFrame(render)
+      } else target = progress
       section.current.style.setProperty('--cinema-progress', String(target))
       cards.current.forEach((card, i) => {
         if (!card) return
@@ -117,7 +127,10 @@ export function MoyaCinema({ variant = 'villa' }: { variant?: 'villa' | 'constru
   }, [source, mobileSource, construction])
   return <section ref={section} className={`moya-cinema${construction ? ' moya-cinema-construction' : ''}`} data-motion={mode} aria-label={construction ? 'De los cimientos a la vivienda terminada' : 'Recorrido por una villa en Mallorca'}>
     <div className="moya-cinema-stage">
-      <img className="moya-cinema-poster" src={poster} alt={construction ? 'Vivienda terminada: el resultado de nuestro proceso de construcción' : 'Villa contemporánea con piscina, fachada de piedra y entrada acristalada'} fetchPriority={construction ? 'auto' : 'high'} loading={construction ? 'lazy' : 'eager'} />
+      <picture>
+        <source media="(max-width: 760px)" srcSet={mobilePoster} />
+        <img className="moya-cinema-poster" src={poster} alt={construction ? 'Vivienda terminada: el resultado de nuestro proceso de construcción' : 'Villa contemporánea con piscina, fachada de piedra y entrada acristalada'} fetchPriority={construction ? 'auto' : 'high'} loading={construction ? 'lazy' : 'eager'} />
+      </picture>
       <video onLoadedData={event => { event.currentTarget.parentElement?.setAttribute('data-video-ready', 'true') }} ref={video} className="moya-cinema-video" muted playsInline preload="auto" aria-hidden="true" />
       <div className="moya-cinema-shade" aria-hidden="true" />
       <div className="moya-cinema-copy">{scenes.map((scene, i) => <article key={scene.label} ref={node => { cards.current[i] = node }} className={`moya-cinema-scene scene-${i}`}>
