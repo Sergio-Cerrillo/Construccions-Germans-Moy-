@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowUpRight } from "lucide-react"
 import { useActions } from "@/features/admin/shared/hooks/use-actions"
 import { matches, selectedOptions } from "@/features/admin/shared/state/admin-context"
 import { euro } from "@/features/admin/shared/state/model"
@@ -159,7 +160,7 @@ export function PurchasesView() {
                 className="a-link"
                 onClick={() => a.nav("Obras", "", p.jobId)}
               >
-                Ver coste en obra ↗
+                Ver coste en obra <ArrowUpRight aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} />
               </button>
             </div>,
           ])}

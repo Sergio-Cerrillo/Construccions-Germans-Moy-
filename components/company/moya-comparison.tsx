@@ -1,5 +1,6 @@
 "use client"
 
+import { MoveHorizontal } from "lucide-react"
 import { useState, type CSSProperties } from "react"
 
 const constructionPhotos = {
@@ -32,7 +33,7 @@ export function MoyaComparison({ variant = "kitchen" }: { variant?: "kitchen" | 
         <img {...photos.before} className="moya-before" loading="lazy" />
         <span className="before-label" style={{ opacity: compare > 8 ? 1 : 0 }}>Antes</span>
         <span className="after-label" style={{ opacity: compare < 92 ? 1 : 0 }}>Después</span>
-        <div className="comparison-handle" aria-hidden="true"><span>↔</span></div>
+        <div className="comparison-handle" aria-hidden="true"><span><MoveHorizontal aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} /></span></div>
         <input
           type="range"
           min="0"

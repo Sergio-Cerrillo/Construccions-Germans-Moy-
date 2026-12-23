@@ -1,3 +1,4 @@
+import { ArrowUpRight, ArrowDown } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { MoyaCinema } from "./moya-cinema"
@@ -17,10 +18,10 @@ export function MoyaLanding() {
         <p className="moya-kicker">El oficio. Nuestra firma.</p>
         <h2 id="moya-statement-title">El lugar que imaginas.<br /><em>El oficio de hacerlo realidad.</em></h2>
         <p>Construcción, reforma e interiorismo en Mallorca. Una misma atención, desde la primera decisión hasta el último acabado.</p>
-        <Link className="moya-footer-cta moya-photo-action" href="/empresa">Nuestra forma de trabajar<span aria-hidden="true">↗</span></Link>
+        <Link className="moya-footer-cta moya-photo-action" href="/empresa">Nuestra forma de trabajar<span aria-hidden="true"><ArrowUpRight aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} /></span></Link>
       </div>
     </section>
-    <div className="moya-process-intro"><p className="moya-kicker">Del resultado al origen</p><h2>Detrás de una casa,<br /><em>cada decisión cuenta.</em></h2><p>Recorre la construcción. Del terreno a la vivienda terminada.</p><a href="#despues-construccion">Continuar sin animación ↓</a></div>
+    <div className="moya-process-intro"><p className="moya-kicker">Del resultado al origen</p><h2>Detrás de una casa,<br /><em>cada decisión cuenta.</em></h2><p>Recorre la construcción. Del terreno a la vivienda terminada.</p><a href="#despues-construccion">Continuar sin animación <ArrowDown aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} /></a></div>
     <MoyaCinema variant="construction" />
     <section className="moya-editorial moya-service-overview" id="despues-construccion" tabIndex={-1}><p className="moya-kicker">Cómo podemos ayudarte</p><h2>Tu proyecto.<br /><em>Una visión de conjunto.</em></h2><div className="moya-service-columns">{[["01", "Obra nueva", "Construir una vivienda desde el inicio, con una planificación que conecte espacios, materiales y ejecución."],["02", "Reforma integral", "Replantear lo existente para adaptarlo a una nueva forma de vivir."],["03", "Interiores", "Resolver cocinas, baños y estancias con atención al uso, la textura y la luz."]].map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div><TextLink href="/servicios">Conocer nuestros servicios</TextLink></section>
     <section className="moya-home-close">

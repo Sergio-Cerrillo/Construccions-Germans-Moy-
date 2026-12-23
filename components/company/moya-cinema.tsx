@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowUpRight } from "lucide-react"
 import { useEffect, useRef, useState } from 'react'
 import './moya-cinema.css'
 
@@ -136,7 +137,7 @@ export function MoyaCinema({ variant = 'villa' }: { variant?: 'villa' | 'constru
       <div className="moya-cinema-copy">{scenes.map((scene, i) => <article key={scene.label} ref={node => { cards.current[i] = node }} className={`moya-cinema-scene scene-${i}`}>
         <div className="moya-cinema-rule" aria-hidden="true" /><p className="moya-cinema-eyebrow">{scene.label}</p>
         {!construction && i === 0 ? <h1><span>{scene.title}</span><em>{scene.accent}</em></h1> : <h2><span>{scene.title}</span><em>{scene.accent}</em></h2>}{scene.text && <p className="moya-cinema-description">{scene.text}</p>}
-        {construction && i === 2 && <a className="moya-cinema-cta" href="/empresa">Nuestro método <span aria-hidden="true">↗</span></a>}
+        {construction && i === 2 && <a className="moya-cinema-cta" href="/empresa">Nuestro método <span aria-hidden="true"><ArrowUpRight aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} /></span></a>}
       </article>)}</div>
       <div className="moya-cinema-scroll"><svg className="moya-cinema-scroll-arrow" width="20" height="28" viewBox="0 0 20 28" fill="none" aria-hidden="true"><path d="M10 1v24m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1" /></svg><p>Desliza para descubrir</p></div>
       <span className="moya-cinema-progress" aria-hidden="true" />

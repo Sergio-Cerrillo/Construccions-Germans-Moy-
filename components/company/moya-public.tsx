@@ -1,3 +1,4 @@
+import { ArrowUpRight, ArrowUp } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { MoyaHeader } from "./moya-header"
@@ -9,7 +10,7 @@ const legalDocuments = [
 ]
 
 export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link className="moya-text-link" href={href}>{children}<span aria-hidden="true">↗</span></Link>
+  return <Link className="moya-text-link" href={href}>{children}<span aria-hidden="true"><ArrowUpRight aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} /></span></Link>
 }
 
 export function PhotoInvitation({ title, image, action }: { title: string; image: string; action: string }) {
@@ -19,7 +20,7 @@ export function PhotoInvitation({ title, image, action }: { title: string; image
       <div>
         <h2>{title}</h2>
         <Link className="moya-footer-cta moya-photo-action" href="/contacto">
-          {action}<span aria-hidden="true">↗</span>
+          {action}<span aria-hidden="true"><ArrowUpRight aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} /></span>
         </Link>
       </div>
     </div>
@@ -33,7 +34,7 @@ function MoyaFooter() {
           <p className="moya-kicker">Projectes Germans Moyà · Mallorca</p>
           <h2>Tu próxima etapa.<br /><em>Un espacio para vivirla.</em></h2>
         </div>
-        <Link className="moya-footer-cta" href="/contacto">Cuéntanos tu proyecto<span aria-hidden="true">↗</span></Link>
+        <Link className="moya-footer-cta" href="/contacto">Cuéntanos tu proyecto<span aria-hidden="true"><ArrowUpRight aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} /></span></Link>
       </div>
       <div className="moya-footer-main">
         <div className="moya-footer-brand">
@@ -52,7 +53,7 @@ function MoyaFooter() {
           <Link href="/servicios">Construcción</Link>
           <Link href="/servicios">Reformas</Link>
           <Link href="/servicios">Interiorismo</Link>
-          <Link href="/servicios">Ver todos los servicios <span aria-hidden="true">↗</span></Link>
+          <Link href="/servicios">Ver todos los servicios <span aria-hidden="true"><ArrowUpRight aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} /></span></Link>
         </nav>
         <div className="moya-footer-contact">
           <h3>Empecemos por una idea</h3>
@@ -77,7 +78,7 @@ function MoyaFooter() {
             </a>
           ))}
         </nav>
-        <div className="moya-footer-utilities"><Link href="/login">Área privada</Link><a href="#contenido-principal">Volver arriba <span aria-hidden="true">↑</span></a></div>
+        <div className="moya-footer-utilities"><Link href="/login">Área privada</Link><a href="#contenido-principal">Volver arriba <span aria-hidden="true"><ArrowUp aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} /></span></a></div>
       </div>
       <div className="moya-footer-signature">
         <a className="moya-footer-studio" href="https://scwebstudio.tech" target="_blank" rel="noopener noreferrer" aria-label="Desarrollado por SCWebStudio (se abre en una pestaña nueva)">

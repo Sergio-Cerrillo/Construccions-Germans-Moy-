@@ -1,5 +1,6 @@
 "use client"
 
+import { ArrowUpRight } from "lucide-react"
 import { JobLinks } from "@/features/admin/obras/links"
 import { AssignmentEditor } from "@/features/admin/obras/assignment-editor"
 import { useActions } from "@/features/admin/shared/hooks/use-actions"
@@ -226,7 +227,7 @@ export function JobsView() {
                           className="a-related"
                           onClick={() => a.nav("Agenda", "", job.id)}
                         >
-                          {dateES(e.start)} · {e.title} ↗
+                          {dateES(e.start)} · {e.title} <ArrowUpRight aria-hidden="true" size="1em" strokeWidth={1.6} style={{ display: "inline-block", verticalAlign: "-0.12em", flexShrink: 0 }} />
                         </button>
                       ))}
                     {job.entries
