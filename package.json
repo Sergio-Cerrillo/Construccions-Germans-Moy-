@@ -15,7 +15,7 @@
     "test:workspace": "node scripts/client-workspace.test.mjs && node --test scripts/crm-actions.test.cjs scripts/crm-resources.test.mjs scripts/calendar.test.mjs scripts/invoice-draft.test.mjs scripts/engagement-files.test.cjs scripts/quote-route.test.cjs scripts/invoice-status.test.cjs",
     "test:pdf": "node --test scripts/commercial-pdf.test.cjs scripts/invoice-route.test.cjs scripts/quote-route.test.cjs scripts/invoice-status.test.cjs",
     "test:editors": "node --test scripts/document-editor.test.cjs",
-    "test:workforce": "node scripts/workforce.test.mjs && node --test scripts/workforce-export.test.cjs scripts/workforce-route.test.cjs scripts/workforce-ui.test.cjs"
+    "test:workforce": "node scripts/workforce.test.mjs && node --test scripts/workforce-export.test.cjs scripts/workforce-route.test.cjs scripts/workforce-ui.test.cjs scripts/workforce-admin-ui.test.cjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

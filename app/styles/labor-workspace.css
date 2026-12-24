@@ -173,3 +173,11 @@
 .worker-home-row span { display: grid; gap: 3px; overflow-wrap: anywhere; }
 .worker-home-row small { color: #526250; }
 .worker-home-row:focus-visible { outline: 2px solid #365431; outline-offset: 2px; }
+
+.staff-employee-actions { display:flex; align-items:center; justify-content:flex-end; gap:14px; }
+.staff-icon-button.staff-remove { color:#9a3934; border-color:transparent; }
+.staff-icon-button.staff-remove:hover { background:#fdf0ee; }
+.staff-removal { display:grid; gap:16px; line-height:1.55; overflow-wrap:anywhere; }
+.staff-removal .staff-form-footer { flex-wrap:wrap; }
+.labor-dialog .a-button.danger { background:#a33832; border-color:#a33832; color:white!important; }
+.labor-dialog .a-button.danger:hover { background:#862d28; }

@@ -27,6 +27,9 @@ for (const file of readdirSync('supabase/migrations').filter(name=>name.endsWith
       select coalesce(nullif(current_setting('labor.test_time',true),'')::timestamptz,clock_timestamp())
     $$`)
     migration=migration.replace('create extension if not exists pg_cron;', '')
+  }
+  if(file.startsWith('202611260023') || file.startsWith('202612230027')) {
+    migration=migration
       .replaceAll('clock_timestamp()', 'private.test_clock()')
       .replaceAll('statement_timestamp()', 'private.test_clock()')
   }
@@ -289,4 +292,41 @@ assert.equal(nextDay.employees[0].live.day,'2026-10-26')
 assert.equal(nextDay.employees[0].closed_shift,null)
 assert.ok(nextDay.employees[0].open_shift)
 
+// The employee row and its audit references survive removal from the roster.
+const removeEmployee = e => db.query('select public.delete_employee($1,$2)', [e.id,e.updated_at])
+const former = nextDay.employees[0]
+await db.exec('set role authenticated')
+await assert.rejects(removeEmployee(former), /Dirección/)
+await as(admin)
+await assert.rejects(removeEmployee(former), /jornada abierta/)
+await as(legacyManager)
+await setClock('2026-10-26T08:00:00Z')
+await db.query("select public.labor_clock('out',$1,$2)",[key(),former.last_event])
+await as(admin)
+const protectedId=(await db.query("insert into public.employees(profile_id,name) values($1,'Dirección') returning id",[admin])).rows[0].id
+const roster=(await load()).employees
+const protectedEmployee=roster.find(e=>e.id===protectedId)
+assert.equal(protectedEmployee.can_delete,false)
+await assert.rejects(removeEmployee(protectedEmployee), /administración/)
+await assert.rejects(removeEmployee({...former,updated_at:null}), /ha cambiado/)
+const openJob=(await db.query("insert into public.jobs(code,title) values('REMOVE','Obra abierta') returning id")).rows[0].id
+await db.query('select public.assign_job_team($1,$2,$3)',[openJob,[former.id],[]])
+await db.query("insert into public.job_tasks(job_id,title,assigned_to) values($1,'Tarea',$2)",[openJob,former.id])
+await db.query("insert into public.calendar_events(title,kind,employee_id,starts_at,ends_at) values('Cita','Visita',$1,'2030-01-01','2030-01-02')",[former.id])
+await removeEmployee(former)
+await assert.rejects(removeEmployee(former), /plantilla/)
+assert.equal((await db.query('select * from public.job_members where job_id=$1',[openJob])).rows.length,0)
+assert.equal((await db.query('select assigned_to from public.job_tasks where job_id=$1',[openJob])).rows[0].assigned_to,null)
+assert.equal((await db.query("select employee_id from public.calendar_events where title='Cita'")).rows[0].employee_id,null)
+const history=(await db.query("select public.labor_load('2026-10-25','2026-10-28',$1) data",[former.id])).rows[0].data
+assert.ok(history.employees[0].deleted_at)
+assert.equal(history.employees[0].active,false)
+assert.equal(history.shifts.length,2)
+assert.equal(history.days.length,2)
+await assert.rejects(db.query("select public.labor_config('employee',$1,$2)",[{employee_id:former.id,name:'Cambio',active:true,reason:'Prueba'},key()]), /inmutable/)
+await removeEmployee(roster.find(e=>e.id===employee2))
+await as(legacyManager)
+await assert.rejects(load(),/Sin acceso/)
+await assert.rejects(db.query("select public.labor_clock('in',$1,null)",[key()]),/Sin acceso/)
+console.log('OK: eliminación, permisos, jornada abierta, asignaciones e historial')
 await db.close();console.log('PASS workforce: migrations, clock, breaks, retry, stale devices, balances, cancellation/refund, agenda, IT, RLS, immutable corrections, DST, overnight splitting, individual calendars, permission procedures, monthly delivery/receipt')

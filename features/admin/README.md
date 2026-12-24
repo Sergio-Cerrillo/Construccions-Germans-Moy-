@@ -84,3 +84,9 @@ Clientes muestra En seguimiento, Cliente y Archivado. Los valores históricos Nu
 Personal conserva su identificador y se presenta como el desplegable Empleados entre Gastos y Agenda. Añade fichajes reales, descansos, solicitudes y autorizaciones unificadas, vacaciones, disponibilidad, permisos, documentos privados e informes CSV/PDF/Excel. Las ausencias confirmadas se proyectan en la Agenda existente sin convertirse en citas editables.
 
 Aplicar las migraciones 19, 20 y 21 en un entorno de pruebas antes de activar el módulo. No se han aplicado a producción. Consultar [documentación técnica y funcional](../../docs/GESTION-LABORAL.md), [matriz normativa](../../docs/GESTION-LABORAL-CUMPLIMIENTO.md) e [informe de pruebas](../../docs/GESTION-LABORAL-PRUEBAS.md). Ejecutar `npm run test:workforce` para comprobar las operaciones aisladas y exportaciones.
+
+### Eliminar empleados
+
+Aplicar `supabase/migrations/202612230027_delete_employee.sql` después de la migración 26. Dirección puede confirmar la eliminación desde Plantilla o desde el resumen de la ficha. La opción se muestra para empleados activos o inactivos, salvo cuentas de administración. Una jornada en curso debe quedar cerrada primero.
+
+La eliminación retira al empleado de la plantilla, desactiva el perfil, revoca sus permisos temporales de consulta y libera las asignaciones en obras abiertas, tareas pendientes de esas obras y citas en curso o futuras. Se conservan el historial laboral, los documentos y la identidad de Supabase Auth. El correo sigue reservado. Para una baja temporal, desmarcar «Empleado activo» en Editar datos.

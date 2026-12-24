@@ -21,6 +21,9 @@ export type Day = {
     issues: string[];
 };
 export type Employee = {
+    can_delete: boolean;
+    deleted_at: string | null;
+    updated_at: string;
     id: string;
     name: string;
     title: string | null;

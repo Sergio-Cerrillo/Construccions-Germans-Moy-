@@ -1,4 +1,5 @@
 "use server";
+import { revalidatePath } from 'next/cache';
 import { createHash } from 'node:crypto';
 import { getPrivateSession } from '@/lib/auth/session';
 import { createClient } from '@/lib/supabase/server';
@@ -112,4 +113,15 @@ export async function loadLaborRecipients():Promise<{id:string;name:string}[]>{
  const db=await createClient();const {data,error}=await db.from('profiles').select('id,display_name').eq('active',true).order('display_name')
  if(error)throw new Error('No se han podido cargar las cuentas disponibles.')
  return (data||[]).map(p=>({id:p.id,name:p.display_name}))
+}
+
+export async function deleteEmployee(id: string, updatedAt: string) {
+    const session = await getPrivateSession()
+    if (session?.role !== 'Dirección') return { error: 'Solo Dirección puede eliminar empleados.' }
+    if (!id || !updatedAt || !Number.isFinite(Date.parse(updatedAt))) return { error: 'Actualiza la ficha del empleado.' }
+    const db = await createClient()
+    const { error } = await db.rpc('delete_employee', { p_id: id, p_updated_at: updatedAt })
+    if (error) return { error: error.code === 'P0001' ? error.message : 'No se ha podido eliminar el empleado. Comprueba la migración 202612230027_delete_employee.sql.' }
+    revalidatePath('/admin')
+    return { error: null }
 }
